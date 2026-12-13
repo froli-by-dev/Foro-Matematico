@@ -1,0 +1,415 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Desigualdades Cuadráticas Aplicadas a la Ingeniería</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']]
+            }
+        };
+    </script>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <script defer src="{{ url_for('static', filename='js/script.js') }}"></script>
+</head>
+
+<body>
+
+    <!-- NAVEGACION -->
+    <header class="navbar">
+        <a href="#" class="logo">DCAI.</a>
+
+        <nav>
+            <a href="#home" class="active">Inicio</a>
+            <a href="#about">Proyecto</a>
+            <a href="#applications">Aplicaciones</a>
+            <a href="#resources">Recursos</a>
+            <a href="#blog">Blog</a>
+            <a href="#contact">Contacto</a>
+        </nav>
+    </header>
+
+
+    <!-- PORTADA -->
+    <section class="hero" id="home">
+        <p class="eyebrow">MATEMÁTICAS · CIENCIA · INGENIERÍA</p>
+
+        <h1>
+            Desigualdades Cuadráticas
+            <br>
+            Aplicadas a la Ingeniería
+        </h1>
+
+        <p>
+            <strong>Autores del proyecto: 
+            <ul>
+                <li>César Enrique Castillo Martínez</li>
+                <li>Emerson Mateo Móntes Mazariego</li>
+            </ul>
+            </strong>
+            Alumnos de FESA correspondientes al Primer Año de Bachillerato.
+            Descubre cómo las matemáticas permiten comprender
+            situaciones reales y resolver problemas de ingeniería.
+        </p>
+
+        <a href="#applications" class="main-button">
+            Explorar aplicaciones
+        </a>
+    </section>
+
+
+    <!-- INTRODUCCIÓN -->
+    <section class="section" id="about">
+        <p class="eyebrow">01 — INTRODUCCIÓN</p>
+
+        <h2>Las matemáticas están presentes en el mundo real.</h2>
+
+        <p class="section-description">
+            Las desigualdades cuadráticas permiten estudiar
+            condiciones, restricciones y comportamientos que
+            aparecen en diferentes campos de la ingeniería.
+            Este proyecto busca acercar estos conceptos
+            matemáticos a las personas comunes.
+        </p>
+    </section>
+
+
+    <!-- APLICACIONES -->
+    <section class="section" id="applications">
+
+        <p class="eyebrow">02 — APLICACIONES</p>
+
+        <h2>¿Dónde podemos encontrarlas?</h2>
+
+        <div class="card-grid">
+
+            <article class="card">
+                <span>01</span>
+                <h3>Ingeniería civil</h3>
+                <p>
+                    Análisis de restricciones y modelos
+                    matemáticos en estructuras.
+                </p>
+            </article>
+
+            <article class="card">
+                <span>02</span>
+                <h3>Ingeniería industrial</h3>
+                <p>
+                    Optimización de procesos, costos
+                    y condiciones de producción.
+                </p>
+            </article>
+
+            <article class="card">
+                <span>03</span>
+                <h3>Ingeniería mecánica</h3>
+                <p>
+                    Estudio de movimientos, trayectorias
+                    y condiciones físicas.
+                </p>
+            </article>
+
+            <article class="card">
+                <span>04</span>
+                <h3>Ingeniería en sistemas y software</h3>
+                <p>
+                    Modelado de restricciones, análisis
+                    de algoritmos y optimización de recursos
+                    computacionales.
+                </p>
+            </article>
+
+            <article class="card">
+                <span>05</span>
+                <h3>Ingeniería mecatrónica</h3>
+                <p>
+                    Modelado de movimientos, control de sistemas
+                    y análisis de condiciones de funcionamiento.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- CALCULADORA -->
+    <section class="section calculator-section">
+        <p class="eyebrow">03 — INTERACCIÓN</p>
+
+        <h2>Explora una desigualdad cuadrática.</h2>
+
+        <p class="section-description">
+            Introduce los coeficientes de una expresión
+            cuadrática y explora sus soluciones.
+        </p>
+
+        <div class="calculator">
+
+            <div class="equation">
+                ax² + bx + c
+            </div>
+
+            <div class="calculator-inputs">
+
+                <input type="number" id="a" placeholder="a" value="1">
+                <input type="number" id="b" placeholder="b" value="-5">
+                <input type="number" id="c" placeholder="c" value="6">
+
+                <select id="operator">
+                    <option value=">">Mayor que 0</option>
+                    <option value="<">Menor que 0</option>
+                    <option value=">=">Mayor o igual a 0</option>
+                    <option value="<=">Menor o igual a 0</option>
+                </select>
+
+            </div>
+
+            <button onclick="solveInequality()">
+                Calcular solución
+            </button>
+
+            <div id="result" class="result">
+                Aquí aparecerá el resultado.
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- RECURSOS -->
+    <section class="section" id="resources">
+
+        <p class="eyebrow">04 — BIBLIOTECA</p>
+
+        <h2>Recursos educativos.</h2>
+
+        <p class="section-description">
+            Comparte y consulta documentos, capturas y materiales
+            relacionados con las desigualdades cuadráticas.
+        </p>
+
+        <!-- PUBLICAR RECURSO -->
+        <div class="resource-upload">
+
+            <h3>Publicar un recurso</h3>
+
+            <p>
+                Agrega un título y selecciona el archivo
+                que deseas compartir.
+            </p>
+
+            <form
+                action="{{ url_for('upload_resource') }}"
+                method="POST"
+                enctype="multipart/form-data"
+            >
+
+                <label for="resource-title">
+                    Título de la publicación
+                </label>
+
+                <input
+                    type="text"
+                    id="resource-title"
+                    name="title"
+                    placeholder="Ej. Guía de desigualdades cuadráticas"
+                    maxlength="100"
+                    required
+                >
+
+                <label for="resource-file">
+                    Seleccionar documento o imagen
+                </label>
+
+                <input
+                    type="file"
+                    id="resource-file"
+                    name="file"
+                    accept=".png,.jpg,.jpeg,.webp,.tex,.pdf"
+                    required
+                >
+
+                <button type="submit">
+                    Publicar recurso
+                </button>
+
+            </form>
+
+            <small>
+                Formatos permitidos: PNG, JPG, WEBP, TEX y PDF.
+                Tamaño máximo: 20 MB.
+            </small>
+
+        </div>
+
+
+        <!-- RECURSOS PUBLICADOS -->
+        <div class="resource-list">
+
+            <h3>Biblioteca disponible</h3>
+
+            {% if resources %}
+
+                {% for resource in resources %}
+
+                    <article class="resource">
+
+                        <div>
+
+                            <span>{{ resource.category }}</span>
+
+                            <h3>{{ resource.title }}</h3>
+
+                            {% if resource.category == "Imagen" %}
+
+                                <img
+                                    src="{{ url_for('static', filename='resources/' + resource.filename) }}"
+                                    alt="{{ resource.title }}"
+                                    class="resource-preview"
+                                    loading="lazy"
+                                >
+
+                            {% endif %}
+
+                        </div>
+                        
+                        <div class="resource-actions">
+
+                            <a href="{{ url_for('download_resource', filename=resource.filename) }}">
+                                Descargar →
+                            </a>
+
+                        <form
+                            action="{{ url_for('delete_resource', resource_id=resource.id) }}"
+                            method="POST"
+                            onsubmit="return confirm('¿Estás seguro de que deseas eliminar esta publicación? Esta acción no se puede deshacer.');"
+                        >
+                            <button type="submit" class="delete-resource-button">
+                                Eliminar
+                            </button>
+                        </form>
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p>
+                    Todavía no hay recursos publicados.
+                    Próximamente encontrarás aquí material educativo.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+
+    <!-- BLOG -->
+    <section class="section" id="blog">
+        <p class="eyebrow">05 — INVESTIGACIÓN</p>
+
+        <h2>Artículos y casos de estudio.</h2>
+
+        <p class="section-description">
+            Un espacio para compartir investigaciones,
+            ejemplos prácticos y conocimientos matemáticos.
+        </p>
+
+        <div class="card-grid">
+
+            <article class="card">
+                <span>ARTÍCULO 01</span>
+                <h3>Las desigualdades en la ingeniería</h3>
+                <p>Introducción a sus aplicaciones prácticas.</p>
+            </article>
+
+            <article class="card">
+                <span>ARTÍCULO 02</span>
+                <h3>Modelos matemáticos</h3>
+                <p>
+                    Cómo representar situaciones mediante
+                    expresiones cuadráticas.
+                </p>
+            </article>
+
+        </div>
+    </section>
+
+
+    <!-- CONTACTO -->
+    <section class="section" id="contact">
+        <p class="eyebrow">06 — CONTACTO</p>
+
+        <h2>Conversemos sobre matemáticas.</h2>
+
+        <form action="/contact" method="POST" class="contact-form">
+
+            <input type="text" name="name" placeholder="Nombre" required>
+
+            <input type="email" name="email" placeholder="Correo electrónico" required>
+
+            <textarea name="message" placeholder="Escribe tu mensaje..." required></textarea>
+
+            <button type="submit">Enviar mensaje</button>
+        </form>
+
+        <div class="contact-info" style="margin-top: 40px; padding-top: 40px; border-top: 1px solid #eeeeee;">
+
+            <h3>Autores del proyecto</h3>
+
+            <div class="contact-card" style="background: #f8f9fa; padding: 25px; border-radius: 12; margin-top: 20px;">
+
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                    <div style="width: 40px; height: 40px; background: #111111; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">
+                        CE
+                    </div>
+                    <div>
+                        <strong>César Enrique Castillo Martínez</strong>
+                        <p style="margin: 5px 0; color: #666;">cesar.castillo@ceas.edu.sv</p>
+                        <p style="margin: 0; font-size: 14px; color: #777;">Estudiante de Pre-Calculo en Primer Año de Bachillerato - FESA</p>
+                    </div>
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                    <div style="width: 40px; height: 40px; background: #111111; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">
+                        EM
+                    </div>
+                    <div>
+                        <strong>Emerson Mateo Móntes Mazariego</strong>
+                        <p style="margin: 5px 0; color: #666;">emerson.montes@ceas.edu.sv</p>
+                        <p style="margin: 0; font-size: 14px; color: #777;">Estudiante de Pre-Calculo en Primer Año de Bachillerato - FESA</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <h3>DCAI.</h3>
+        <p>Desigualdades Cuadráticas Aplicadas a la Ingeniería</p>
+        <p>Proyecto educativo · FESA · Matemáticas e ingeniería</p>
+    </footer>
+
+</body>
+</html>
